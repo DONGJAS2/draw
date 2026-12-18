@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랜덤 추첨기 | 이름·번호 뽑기, 중복 제외 및 당첨자 추첨 - 도구모아24</title>
+<meta name="description" content="이름 명단이나 번호 범위에서 무작위로 당첨자를 뽑아 보세요. 중복 정리, 이전 당첨자 제외, 회차별 결과 확인과 TXT 저장을 지원하는 무료 랜덤 추첨기입니다.">
+<link rel="canonical" href="https://draw.toolmoa24.com/">
+<meta name="theme-color" content="#f7f8fc">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://draw.toolmoa24.com/">
+<meta property="og:title" content="랜덤 추첨기 · 도구모아24">
+<meta property="og:description" content="이름이나 번호를 입력하고 원하는 인원만큼 뽑아 보세요. 회차별 결과를 한 번에 저장할 수 있어요.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1CV1XVZ0NC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1CV1XVZ0NC');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9264947296424606" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171b27;--muted:#5d657c;--blue:#5146e5;--line:#e1e4ee;--tint:#f0efff}
+body{margin:0;background:#f7f8fc;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;letter-spacing:-.025em}
+button,input,select{font:inherit;color:inherit;accent-color:var(--blue)}button,a,select{cursor:pointer;touch-action:manipulation}button{background:#fff;border:1px solid var(--line);font-weight:650;border-radius:10px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+button:hover:not(:disabled){background:#f3f4fa}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #948bff;outline-offset:2px}
+a{text-decoration:none;color:var(--muted)}a:hover{color:var(--blue)}[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap,main,footer{width:min(1140px,92%);margin:auto}.row,.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap{height:68px}
+.brand{display:flex;gap:11px;color:var(--ink);font-size:20px;font-weight:850;align-items:center;letter-spacing:-.05em}
+.mark{display:grid;grid-template-columns:repeat(2,12px);gap:3px;transform:rotate(-7deg)}.mark b{height:12px;border-radius:4px;background:var(--blue)}.mark b:nth-child(2){background:#a89dfb;transform:translate(2px,-2px)}.mark b:nth-child(3){background:#7c72f7}
+nav{display:flex;gap:24px;font-size:14px;font-weight:600}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,38px);letter-spacing:-.055em;line-height:1.3;margin-bottom:7px}h2{font-size:19px;letter-spacing:-.04em}p,small{color:var(--muted)}
+.hero{margin:36px 0 22px}.primary{background:var(--blue);color:white;border-color:var(--blue);padding:12px 21px}.primary:hover:not(:disabled){background:#4035cc}
+
+:root{--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{overflow-wrap:anywhere}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+button{font-size:14px}button:active:not(:disabled){transform:translateY(1px)}
+.card{background:white;min-width:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 8px #1d1c4004}
+.layout{display:grid;grid-template-columns:minmax(395px,1fr) minmax(0,1.22fr);gap:21px}
+.box{padding:23px 24px}.box h2, .result h2{font-size:18px}
+.switch{display:flex;border-radius:11px;background:#f2f3f9;padding:4px;gap:5px;margin:17px 0 15px}
+.switch button{flex:1;min-height:41px;padding:7px;gap:7px;color:#60667b;background:transparent;border:none;border-radius:8px}
+.switch button[aria-pressed=true]{color:#4c40d3;background:white;box-shadow:0 1px 5px #20204117}
+.switch button[aria-pressed=true]:disabled{opacity:1}
+.flat{font-size:13px;padding:5px;background:none;color:#4c42c9;border:0;gap:6px}.flat svg{width:16px;height:16px}
+#reset{color:#626b81;margin-right:-4px}.minor{font-size:14px;font-weight:650}.tips{font-size:13px;color:var(--muted);margin:7px 0 9px}
+textarea,input[type=number],select{background:white;color:var(--ink);border-radius:10px;border:1px solid #ccd2e0;font:inherit}
+textarea{display:block;margin:8px 0 11px;width:100%;height:162px;min-height:106px;resize:vertical;line-height:1.68;padding:12px 15px;white-space:pre-wrap;word-break:normal}
+textarea::placeholder{color:#8a90a4}textarea:read-only,input:disabled{background:#f7f8fb;color:#667087}
+textarea:focus-visible{outline:3px solid #e7e6ff;outline-offset:0;border-color:#7e75f0}
+.checks{display:flex;gap:9px 18px;flex-wrap:wrap}label.check{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}
+input[type=checkbox]{width:17px;height:17px;cursor:pointer;margin:0}
+#numbers{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}#numbers input{display:block;min-width:0;width:100%;padding:9px 12px;margin:8px 0 0}#numbers span{line-height:44px}
+#meta{font-size:13px;margin:12px 0;color:#5247c9;font-weight:600}#feedback{font-size:13px;color:#a23a22;margin:8px 0;background:#fff4ed;padding:8px 11px;border-radius:9px}
+.qty{border-top:1px solid #e7e8f0;margin-top:14px;padding-top:15px}.qty label{font-size:15px;font-weight:700}
+.stepper{display:flex;align-items:stretch;border:1px solid #d6daea;border-radius:10px;overflow:hidden}
+.stepper button{border:0;background:#f6f7fc;border-radius:0;width:42px;height:40px;font-size:19px;line-height:1;padding:0}
+.stepper button:focus-visible,#count:focus-visible{outline-offset:-3px}
+#count{appearance:textfield;-moz-appearance:textfield;text-align:center;border:0;border-radius:0;width:67px;min-width:0;font-weight:700;line-height:40px;padding:0}
+#count::-webkit-inner-spin-button,#count::-webkit-outer-spin-button{appearance:none;margin:0}
+#excludeLabel{margin:13px 0 16px}.primary{width:100%;min-height:49px;font-size:16px;gap:10px}
+.result{display:flex;flex-direction:column;overflow:hidden}.result>.row{padding:18px 23px;min-height:70px}.result select{font-size:14px;padding:6px 12px;max-width:50%}
+#rounds{color:#5c6681;font-size:13px}#stage{display:grid;place-items:center;flex:1;background:linear-gradient(150deg,#f8f8ff,#f0efff);border-block:1px solid #e7e6f3;min-height:320px;min-width:0;padding:20px;align-content:center;grid-template-columns:minmax(0,1fr)}
+#empty{text-align:center;padding:6px 0 30px}#empty svg{display:block;width:min(240px,90%);height:auto;stroke:none;margin:auto}
+#empty h3{font-size:20px;margin:10px 0 5px;letter-spacing:-.045em}
+#empty p{font-size:14px}
+#drawn{width:100%;text-align:center;min-width:0}#headline{font-size:15px;font-weight:750;color:#5146db;margin:12px 0 6px}
+#detail{font-size:13px;margin:0 0 15px}
+ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:350px;overflow:auto;padding:3px 3px 6px;margin:0;list-style:none}
+li{background:white;border:1px solid #e3e1fa;border-radius:13px;padding:12px;display:flex;gap:9px;align-items:center;min-width:0;text-align:left;box-shadow:0 2px 5px #41427408}
+li b{color:#564ad7;font-size:13px;background:#f0eeff;min-width:30px;padding:4px 7px;border-radius:9px;flex:none;text-align:center}
+li span{min-width:0;font-size:16px;font-weight:700;overflow-wrap:anywhere}li small{display:block;font-size:12px;font-weight:500}ol.single{grid-template-columns:1fr}
+.single li{text-align:center;display:block;padding:28px 12px;background:transparent;box-shadow:none;border:none}.single li b{display:none}.single li span{font-size:clamp(28px,4.4vw,52px);letter-spacing:-.05em;line-height:1.25}.single li small{font-size:14px;margin-top:12px}
+#manual{font:14px/1.6 system-ui,sans-serif}.exports{gap:10px;flex-wrap:wrap}.exports button{flex:1;min-height:44px}.exports button:first-child{color:#4c3eca;border-color:#d8d4ff;background:#f5f4ff}
+.privacy{display:flex;gap:7px;align-items:center;font-size:13px;margin:15px 1px 22px}.privacy svg{width:16px;height:16px}
+.guide{padding:23px 25px;margin-bottom:17px}.guide h2{font-size:18px}.guide p{font-size:14px;margin-top:9px;line-height:1.8}.guide strong{color:var(--ink)}
+footer{font-size:13px;padding:0 0 28px;color:var(--muted)}footer a{color:#4841b2;text-decoration:underline;text-underline-offset:3px}
+#toast{position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;color:white;background:#20243e;padding:11px 18px;border-radius:11px;font-size:14px}#toast:empty{display:none}
+@media(max-width:970px){.layout{grid-template-columns:minmax(350px,1fr) minmax(0,1fr);gap:15px}.box,.result>.row{padding:17px}.exports button{padding:9px 7px;font-size:13px;gap:5px}.checks{gap:9px 12px}label.check{font-size:13px}#stage{padding:14px}li{padding:10px;gap:6px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:15px}.hero{margin:23px 0 17px}.wrap,main,footer{max-width:630px}.wrap{height:60px}.brand{font-size:18px}nav{font-size:13px;gap:15px}.hero h1{font-size:29px}.hero p{font-size:14px}.card{border-radius:15px}.result>.row{min-height:53px;padding:13px 16px}.switch{margin:12px 0}.tips{font-size:12px}textarea{height:136px;font-size:16px}#stage{min-height:215px}#empty svg{width:150px}#empty{padding:0 0 13px}#empty h3{font-size:18px;margin-top:0}.privacy{align-items:flex-start}.privacy svg{margin-top:3px}.guide{padding:18px}.guide p{font-size:13px}#panel{scroll-margin-top:15px}}
+@media(max-width:390px){.box{padding:14px}.brand{font-size:16px}label.check{font-size:12px}.exports{gap:6px}.exports button{padding:9px 4px}#winners{grid-template-columns:1fr}.switch button{font-size:13px}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://toolmoa24.com/"><i class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b></i>도구모아24</a><nav><a href="#guide">사용법</a><a href="https://toolmoa24.com/">전체 도구</a></nav></div></header>
+
+
+<main>
+<div class="hero"><h1>랜덤 추첨기</h1><p>이름이나 번호를 입력하고 원하는 인원만큼 무작위로 뽑아 보세요.</p></div>
+<noscript>추첨을 하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<div class="layout">
+<section class="card box" aria-label="추첨 설정">
+<div class="row"><h2>참가자 등록</h2><button class="flat" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> 새로 시작</button></div>
+<div class="switch" role="group" aria-label="참가자 입력 방식">
+<button id="namesMode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M10 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7M17 4q5 3 0 6m1 4q3 1 3 6"/></svg> 이름 명단</button>
+<button id="numberMode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></svg> 번호 범위</button>
+</div>
+<div id="namesPanel">
+<div class="row"><label for="names" class="minor">참가자 명단</label><button id="example" class="flat">예시 넣기</button></div>
+<textarea id="names" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="한 줄에 한 명씩 입력하거나 명단을 붙여넣으세요.&#10;예) 김하늘&#10;이서준&#10;박지우"></textarea>
+<div class="checks">
+<label class="check"><input type="checkbox" id="unique" checked>같은 이름 한 번만</label>
+<label class="check"><input type="checkbox" id="comma">쉼표로도 구분</label>
+</div></div>
+<div id="numbersPanel" hidden>
+<div id="numbers"><label class="minor" for="from">시작 번호<input type="number" min="0" max="999999999" step="1" value="1" id="from" inputmode="numeric"></label><span>~</span><label class="minor" for="to">끝 번호<input type="number" min="0" max="999999999" step="1" value="100" id="to" inputmode="numeric"></label></div>
+<p class="tips">시작과 끝 번호를 모두 포함해요. 최대 10,000개까지 가능해요.</p>
+</div>
+<p id="meta" aria-live="polite"></p>
+<div class="row qty"><label for="count">당첨 인원</label>
+<div class="stepper"><button type="button" id="minus" aria-label="당첨 인원 줄이기">−</button><input type="number" value="1" id="count" min="1" max="1000" step="1" inputmode="numeric"><button type="button" id="plus" aria-label="당첨 인원 늘리기">+</button></div></div>
+<label class="check" id="excludeLabel"><input id="exclude" type="checkbox" checked>이전 회차 당첨 항목 제외</label>
+<div id="feedback" role="alert" hidden></div>
+<button class="primary" id="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c5 0 9 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-2 5-4m4-5c1-1 2-3 4-3h3m-3-3 3 3-3 3"/></svg> <span id="action">추첨하기</span></button>
+</section>
+<section class="result card" id="panel" aria-label="추첨 결과">
+<div class="row"><h2>추첨 결과</h2><span id="rounds">추첨 전</span><select id="round" aria-label="이전 회차 결과 선택" hidden></select></div>
+<div id="stage">
+<div id="empty">
+<svg viewBox="0 0 240 151" aria-hidden="true">
+<ellipse cx="122" cy="135" rx="79" ry="7" fill="#dfdef9"/>
+<g transform="rotate(14 132 80)"><path d="M84 26H193Q202 26 202 35V54A11 11 0 0 0 202 76V96Q202 105 193 105H84Q75 105 75 96V76A11 11 0 0 0 75 54V35Q75 26 84 26" fill="#a99bff"/><path d="M173 29V102" stroke="#eeeaff" stroke-width="3" stroke-dasharray="5 6"/></g>
+<g transform="rotate(-12 99 88)">
+<path d="M40 41H164Q175 41 175 52V72A12 12 0 0 0 175 96V116Q175 127 164 127H40Q29 127 29 116V96A12 12 0 0 0 29 72V52Q29 41 40 41" fill="#5547db"/>
+<path d="M139 44V123" stroke="#b6b0ff" stroke-width="3" stroke-dasharray="5 7"/>
+<path d="M83 57L91 74L111 77L97 90L100 109L83 100L66 109L69 90L55 77L75 74Z" fill="#ffdb79"/>
+<path d="M151 64v15M151 89v16" stroke="#a4a0ff" stroke-width="4"/>
+</g>
+<path fill="#ffad50" d="M39 9Q41 23 54 24Q41 26 39 39Q37 26 24 24Q37 22 39 9M211 95Q213 105 223 107Q213 109 211 119Q209 109 199 107Q209 105 211 95"/>
+<path d="M10 55l6 6M209 24l5-8M71 9l5 6" stroke="#8273f2" stroke-width="5"/><circle cx="222" cy="61" r="5" fill="#4ac8aa"/><circle cx="18" cy="100" r="4" fill="#61cda6"/>
+</svg>
+<h3>누가 뽑힐까요?</h3><p>참가자를 등록하고 추첨하기를 눌러 보세요.</p></div>
+<div id="drawn" hidden><h3 id="headline" aria-live="polite"></h3><p id="detail"></p><ol id="winners" aria-label="당첨 목록"></ol>
+<textarea id="manual" hidden readonly aria-label="직접 복사할 결과"></textarea></div>
+</div>
+<div class="row exports"><button id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM6 15H3V3h12v3"/></svg> 이번 회차 복사</button><button id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 전체 TXT 저장</button></div>
+</section></div>
+<p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> 명단과 결과는 브라우저에서 처리해요. 새로고침하면 추첨 기록이 사라지니 먼저 저장하세요.</p>
+<section class="card guide" id="guide"><h2>추첨 전에 확인하세요</h2>
+<p><strong>동명이인</strong>　기본 설정에서는 앞뒤 공백을 지운 뒤 같은 이름을 하나로 합쳐요. 다른 사람이면 ‘김민지 A’, ‘김민지 B’처럼 구분하세요. 영문 대소문자와 이름 안의 띄어쓰기는 구별해요.</p>
+<p><strong>한 사람이 여러 번 응모했다면</strong>　‘같은 이름 한 번만’을 끄면 각 응모 항목에 개별 번호를 붙여요. 같은 이름이 여러 번 뽑힐 수 있으며, 이전 당첨 제외도 응모 항목별로 적용돼요.</p>
+<p><strong>여러 차례 뽑기</strong>　첫 추첨 뒤 명단이 잠겨요. 이전 회차 당첨 항목을 제외하면 지금까지 뽑히지 않은 항목에서만 추첨해요. 체크를 풀면 전체 명단을 다시 사용해요. 명단을 바꾸려면 결과를 저장한 뒤 ‘새로 시작’을 누르세요.</p>
+<p><strong>추첨 방식</strong>　브라우저의 난수 생성 기능으로 각 항목에 같은 선택 기회를 주고, 한 회차 안에서는 뽑힌 항목을 다시 선택하지 않아요. 한 명단에 최대 10,000개, 회차당 최대 1,000개까지 뽑을 수 있어요. 결과는 이 탭에서만 관리되며 별도의 추첨 인증서는 발급되지 않아요.</p>
+</section>
+</main>
+<footer>이 도구는 명단과 추첨 결과를 브라우저에서 처리하며 내용을 별도로 전송하거나 저장하지 않습니다. Google 애널리틱스와 애드센스는 방문 통계 및 광고를 위해 쿠키와 접속 정보를 처리할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener noreferrer" target="_blank">Google 데이터 이용 안내 ↗</a>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+(() => {
+"use strict";
+function parseNames(text,comma=false,unique=true){
+  const split=comma?/[\n\r\u2028\u2029\u0085,，]/u:/[\n\r\u2028\u2029\u0085]/u;
+  const seen=new Set(),entries=[];
+  let duplicates=0,total=0;
+  for(const raw of text.split(split)){
+    const name=raw.trim().normalize('NFC');
+    if(!name)continue;
+    total++;
+    if(seen.has(name)){
+      duplicates++;
+      if(unique)continue;
+    }
+    seen.add(name);
+    entries.push({name,index:total});
+  }
+  return {entries,duplicates,total};
+}
+function randomInt(bound,nextUint32){
+  const range=4294967296;
+  if(!Number.isInteger(bound)||bound<1||bound>range)throw new RangeError('잘못된 난수 범위');
+  const limit=range-range%bound;
+  let x;
+  do{x=nextUint32()}while(x>=limit);
+  return x%bound;
+}
+function pick(pool,n,nextUint32){
+  if(!Number.isInteger(n)||n<1||n>pool.length)throw new RangeError('추첨 인원 오류');
+  const work=pool.slice();
+  for(let i=0;i<n;i++){
+    const j=i+randomInt(work.length-i,nextUint32);
+    [work[i],work[j]]=[work[j],work[i]];
+  }
+  return work.slice(0,n);
+}
+
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ko-KR');
+const names=$('names'), count=$('count'), exclude=$('exclude'), unique=$('unique');
+let numbers=false,session=null,rounds=[],picked=new Set(),available=[],timer;
+function say(message){
+ clearTimeout(timer);$('toast').textContent=message;
+ timer=setTimeout(()=>{$('toast').textContent=''},2600);
+}
+function issue(message=''){
+ $('feedback').textContent=message;
+ $('feedback').hidden=!message;
+}
+function num(input){
+ const s=input.value.trim();
+ return /^\d+$/.test(s)?Number(s):NaN;
+}
+function source(){
+ if(numbers){
+  const a=num($('from')),b=num($('to'));
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a>999999999||b>999999999)
+    return {error:'0부터 999,999,999까지의 정수를 입력해 주세요.'};
+  if(a>b)return {error:'끝 번호를 시작 번호 이상으로 입력해 주세요.'};
+  if(b-a+1>10000)return {error:'번호 범위는 최대 10,000개로 지정해 주세요.'};
+  return {entries:Array.from({length:b-a+1},(_,i)=>({index:i+1,name:String(i+a)})),duplicates:0,total:b-a+1};
+ }
+ if(names.value.length>500000)return {error:'명단이 너무 길어요. 짧은 이름이나 번호로 입력하세요.'};
+ const list=parseNames(names.value,$('comma').checked,unique.checked);
+ if(list.total>10000)return {error:'참가 항목은 중복을 포함해 10,000개까지 입력할 수 있어요.'};
+ if(list.entries.some(e=>e.name.length>160))return {error:'너무 긴 이름이 있어요. 이름을 줄이거나 구분 방식을 확인하세요.'};
+ return list;
+}
+function update(){
+ const list=session||source(),pool=list.entries||[];
+ available=exclude.checked?pool.filter(e=>!picked.has(e.index)):pool;
+ const entries=available.length,n=num(count),max=Math.min(1000,entries);
+ const more=list.duplicates?(' · 중복 '+fmt(list.duplicates)+'개 '+(unique.checked?'제외':'포함')):'';
+ $('meta').textContent=list.error?'':('전체 '+fmt(list.total)+'개'+more+' · 추첨 가능 '+fmt(entries)+'개');
+ let error=list.error||'';
+ if(!error && pool.length && !entries)error='모든 항목이 뽑혔어요. 전체에서 다시 뽑으려면 이전 회차 제외를 꺼 주세요.';
+ if(!error && (!Number.isInteger(n)||n<1||n>1000))error='당첨 인원은 1~1,000 사이의 정수로 입력하세요.';
+ if(!error && entries && n>entries)error='추첨할 수 있는 항목이 '+fmt(entries)+'개예요. 당첨 인원을 줄여 주세요.';
+ issue(error);
+ $('draw').disabled=!!error||!entries;
+ $('minus').disabled=Number.isInteger(n)&&n<=1;
+ $('plus').disabled=entries===0||n>=max;
+ count.max=String(max||1000);
+ $('action').textContent=rounds.length?(rounds.length+1)+'회차 추첨하기':'추첨하기';
+ $('example').disabled=!!session||!!names.value.trim();
+ return list;
+}
+function changeMode(value){
+ if(session)return;
+ numbers=value;
+ $('namesMode').setAttribute('aria-pressed',String(!value));
+ $('numberMode').setAttribute('aria-pressed',String(value));
+ $('namesPanel').hidden=value;$('numbersPanel').hidden=!value;
+ update();
+}
+function lock(fixed){
+ names.readOnly=fixed;
+ for(const k of ['namesMode','numberMode','unique','comma','from','to'])$(k).disabled=fixed;
+}
+function randomSource(){
+ const block=new Uint32Array(128);
+ let ptr=block.length;
+ return ()=>{
+   if(ptr>=block.length){window.crypto.getRandomValues(block);ptr=0}
+   return block[ptr++];
+ };
+}
+function winnerText(entry){
+ return entry.name+(numbers?'':' (응모 '+entry.index+'번)');
+}
+function showRound(no){
+ const r=rounds[no-1];
+ if(!r)return;
+ $('round').value=String(no);
+ $('empty').hidden=true;$('drawn').hidden=false;$('manual').hidden=true;
+ $('rounds').hidden=true;$('round').hidden=false;
+ $('headline').textContent=no+'회차 · '+fmt(r.winners.length)+'개 당첨';
+ $('detail').textContent='추첨 대상 '+fmt(r.size)+'개 · '+(no===1?'첫 추첨':r.exclude?'이전 당첨 제외':'이전 당첨 포함');
+ const list=$('winners');
+ list.classList.toggle('single',r.winners.length===1);
+ const frag=document.createDocumentFragment();
+ r.winners.forEach((e,i)=>{
+   const li=document.createElement('li'),b=document.createElement('b'),span=document.createElement('span');
+   b.textContent=String(i+1);span.textContent=e.name;span.dir='auto';
+   if(!numbers){const s=document.createElement('small');s.textContent='응모 '+fmt(e.index)+'번';span.append(s)}
+   li.append(b,span);frag.append(li);
+ });
+ list.replaceChildren(frag);list.scrollTop=0;
+ $('copy').disabled=$('save').disabled=false;
+}
+$('draw').onclick=e=>{
+ if(e?.detail>1)return;
+ const list=update();
+ if($('draw').disabled)return;
+ const n=num(count);
+ let winners;
+ try {winners=pick(available,n,randomSource())}
+ catch{issue('이 환경에서는 난수를 생성할 수 없어요. 다른 브라우저에서 시도해 주세요.');return}
+ if(!session){session=list;lock(true)}
+ const r={winners,size:available.length,exclude:exclude.checked};
+ rounds.push(r);for(const entry of winners)picked.add(entry.index);
+ const option=document.createElement('option');option.value=String(rounds.length);option.textContent=rounds.length+'회차';
+ $('round').append(option);showRound(rounds.length);
+ const left=exclude.checked?session.entries.length-picked.size:session.entries.length;
+ if(left>0&&left<n)count.value=String(left);
+ update();
+ if(window.matchMedia?.('(max-width:760px)').matches)$('panel').scrollIntoView({block:'nearest'});
+ if(typeof window.gtag==='function')window.gtag('event','draw_complete',{draw_mode:numbers?'numbers':'list'});
+};
+$('round').onchange=()=>showRound(Number($('round').value));
+$('namesMode').onclick=()=>changeMode(false);
+$('numberMode').onclick=()=>changeMode(true);
+for(const k of ['names','count','from','to'])$(k).oninput=update;
+for(const k of ['unique','comma','exclude'])$(k).onchange=update;
+$('minus').onclick=()=>{count.value=String(Math.max(1,Math.min(1000,(num(count)||2)-1)));update()};
+$('plus').onclick=()=>{count.value=String(Math.min(1000,available.length,(num(count)||0)+1));update()};
+$('example').onclick=()=>{
+ if(session||names.value.trim())return;
+ names.value='나무\n구름\n바다\n한별\n초록\n하늘\n구름\n보라';
+ update();names.focus();names.select();
+};
+$('reset').onclick=()=>{
+ if(rounds.length&&!window.confirm('모든 회차의 결과를 지우고 명단을 다시 편집할까요? 참가자 입력값은 남아요.'))return;
+ if(!rounds.length){
+  if(!numbers&&names.value&&!window.confirm('입력한 명단을 지울까요?'))return;
+  names.value='';$('from').value='1';$('to').value='100';unique.checked=true;$('comma').checked=false;
+ }
+ session=null;rounds=[];picked.clear();lock(false);
+ count.value='1';exclude.checked=true;
+ $('empty').hidden=false;$('drawn').hidden=true;$('rounds').hidden=false;
+ $('winners').replaceChildren();$('round').replaceChildren();$('round').hidden=true;
+ $('manual').value='';$('manual').hidden=true;$('copy').disabled=$('save').disabled=true;
+ update();
+};
+function textFor(r,i){
+ const title=(i+1)+'회차 · '+r.size+'개 중 '+r.winners.length+'개 당첨'+(i>0?(r.exclude?' · 이전 당첨 제외':' · 이전 당첨 포함'):'');
+ return [title,...r.winners.map((item,k)=>(k+1)+'. '+winnerText(item))].join('\n');
+}
+$('copy').onclick=async()=>{
+ const i=Number($('round').value)-1,r=rounds[i];
+ if(!r)return;
+ const text=textFor(r,i);
+ try{await navigator.clipboard.writeText(text)}
+ catch{
+  if(rounds[i]!==r||Number($('round').value)!==i+1)return;
+  const t=$('manual');t.hidden=false;t.value=text;t.focus();t.select();
+  try{if(!document.execCommand('copy'))throw Error()}
+  catch{return say('선택된 추첨 결과를 직접 복사하세요.')}
+  t.hidden=true;
+ }
+ say((i+1)+'회차 결과를 복사했어요.');
+};
+$('save').onclick=()=>{
+ if(!rounds.length)return;
+ const parts=['도구모아24 · 랜덤 추첨 결과',numbers?'번호 범위 추첨':unique.checked?'명단 추첨 · 같은 이름 한 번만':'명단 추첨 · 중복 응모 허용',...rounds.map(textFor)];
+ const a=document.createElement('a');let url;
+ try{
+   url=URL.createObjectURL(new Blob(['\uFEFF',parts.join('\n\n').replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}));
+   a.href=url;a.download='추첨결과.txt';document.body.append(a);a.click();
+   say('전체 회차 다운로드를 요청했어요.');
+ }catch{say('저장할 수 없어요. 이번 회차 복사를 이용하세요.')}
+ finally{a.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}
+};
+lock(false);changeMode(false);
+
+})();
+</script>
+</body>
+</html>
